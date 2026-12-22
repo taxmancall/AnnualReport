@@ -551,6 +551,7 @@ table.rep-table.loan td.num{text-align:right;}
   .rep-title{text-align:left;}
   .rep-kpi-grid{grid-template-columns:1fr 1fr;}
 }
+#estimateTable .pc{display:block;font-size:.76em;color:#8A909A;font-weight:400;line-height:1.1;}
 #toTopBtn{position:fixed;right:18px;bottom:22px;width:44px;height:44px;border-radius:50%;border:0;background:#12283f;color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.28);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:999}
 #toTopBtn.show{opacity:.9;visibility:visible}
 #toTopBtn:hover{opacity:1}
@@ -829,14 +830,14 @@ table.rep-table.loan td.num{text-align:right;}
       <tr><td style="width:220px;color:var(--sub);"></td><td style="text-align:center;font-weight:700;"><span class="yN1">N-1</span>년</td><td style="text-align:center;font-weight:700;"><span class="yN2">N-2</span>년</td><td style="text-align:center;font-weight:700;"><span class="yN3">N-3</span>년</td></tr>
       <tr><td>매출액 <span style="color:var(--sub);font-size:11px;">— 손익계산서 Ⅰ (②에서 자동)</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_sales"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_sales"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_sales"></td></tr>
       <tr><td>영업이익 <span style="color:var(--sub);font-size:11px;">— 손익계산서 Ⅴ (②에서 자동 · 해당 연도 손익계산서를 안 올렸으면 직접 입력, 비우면 첫 장 그래프에 당기순손익으로 대체)</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_op"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_op"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_op"></td></tr>
-      <tr><td><b>⑩① 결산서상 당기순손익</b> <span style="color:var(--sub);font-size:11px;">세액조정계산서 01란</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_ni"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_ni"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_ni"></td></tr>
+      <tr><td><b>⑩① 결산서상 당기순손익</b> <span style="color:var(--sub);font-size:11px;">세액조정계산서 01란 (②에서 자동)</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_ni"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_ni"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_ni"></td></tr>
       <tr><td><b>⑪③ 과세표준</b> <span style="color:var(--sub);font-size:11px;">56란 (⑪②+⑮⑨)</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_base"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_base"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_base"></td></tr>
       <tr><td><b>⑪⑨ 산출세액 합계</b> <span style="color:var(--sub);font-size:11px;">16란 (⑪⑤+⑪⑧)</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_calc"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_calc"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_calc"></td></tr>
       <tr><td><b>⑫① 최저한세 적용대상 공제감면세액</b> <span style="color:var(--sub);font-size:11px;">17란</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_cr1"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_cr1"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_cr1"></td></tr>
       <tr><td><b>⑫③ 최저한세 적용제외 공제감면세액</b> <span style="color:var(--sub);font-size:11px;">19란</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_cr2"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_cr2"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_cr2"></td></tr>
       <tr><td><b>⑫④ 가산세액</b> <span style="color:var(--sub);font-size:11px;">20란</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_pen"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_pen"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_pen"></td></tr>
       <tr><td><b>⑫⑤ 가감계</b> <span style="color:var(--sub);font-size:11px;">21란 — 위하고에 빈칸이면 0 (비워 두면 ⑪⑨−⑫①−⑫③+⑫④로 자동)</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_decided"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_decided"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_decided"></td></tr>
-      <tr><td><b>⑬⓪ 기납부세액 소계</b> <span style="color:var(--sub);font-size:11px;">26란 (중간예납+수시부과+원천납부) · 참고</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_prepaid"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_prepaid"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_prepaid"></td></tr>
+      <tr><td><b>⑬⓪ 기납부세액 소계</b> <span style="color:var(--sub);font-size:11px;">26란 (중간예납+수시부과+원천납부) · 입력하면 보고서 과거 연도 열에 표시</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_prepaid"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_prepaid"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_prepaid"></td></tr>
       <tr><td><b>법인지방소득세 산출세액</b> <span style="color:var(--sub);font-size:11px;">지방소득세 신고서 산출세액 (과세표준×세율) · 비우면 가감계의 10%</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_local"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_local"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_local"></td></tr>
       <tr><td><b>농어촌특별세</b> <span style="color:var(--sub);font-size:11px;">농특세 신고서 산출세액 (통합고용·고용증대 공제액 × 20%) · 없으면 비움</span></td><td><input type="text" inputmode="decimal" class="money-input" id="cP1_rural"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP2_rural"></td><td><input type="text" inputmode="decimal" class="money-input" id="cP3_rural"></td></tr>
     </table>
@@ -1017,6 +1018,7 @@ table.rep-table.loan td.num{text-align:right;}
     <div class="rep-section">
       <h2 class="c-blue"><span class="h2-badge">📈</span>1. 과목별 손익 비교 (<span class="yN2">N-2</span>·<span class="yN1">N-1</span> 확정 / <span class="yN">N</span> 실적·추정)</h2>
       <div class="rep-unit">(단위: 원, 금액 아래 작은 글씨는 각 열의 매출액 대비 비율)</div>
+      <div id="pastDetailNotice" class="no-print"></div>
       <table class="rep-table wide" id="trendTable"></table>
     </div>
 
@@ -1315,11 +1317,28 @@ function normLabel(s){
   return (s==null ? '' : s.toString()).replace(/[\s　]+/g,'');
 }
 /* 대과목(Ⅰ~Ⅹ) 행이면 ACCOUNT_LABELS 인덱스를 돌려준다. 과목명 표기(소득세/법인세 등)와 무관하게 로마숫자로 판정 */
+const SECTION_NAME_KEYS = [['매출액'],['매출원가'],['매출총이익','매출총손익'],['판매비와관리비','판매비및관리비','판매관리비','판관비'],
+  ['영업이익','영업손익'],['영업외수익'],['영업외비용'],['법인세차감전이익','소득세차감전이익','법인세비용차감전순이익','소득세비용차감전순이익','세전이익','법인세차감전순이익','소득세차감전순이익','법인세차감전순손익','소득세차감전순손익'],['법인세등','소득세등','법인세비용','소득세비용'],['당기순이익','당기순손익']];
+const ROMAN_LATIN = ['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 function sectionIndex(name){
   const n = normLabel(name);
-  if (n.length < 2 || n.charAt(1) !== '.') return -1;
-  const code = n.charCodeAt(0) - 0x2160;
-  return (code >= 0 && code <= 9) ? code : -1;
+  if (n.length < 2) return -1;
+  // 1) 유니코드 로마숫자(Ⅰ~Ⅹ) + '.'  — 위하고 기본 양식
+  if (n.charAt(1) === '.'){
+    const code = n.charCodeAt(0) - 0x2160;
+    if (code >= 0 && code <= 9) return code;
+  }
+  // 2) 라틴 I·II… 또는 1~10 + 구분자(. ) ) + 과목명 — 엑셀 저장 방식에 따라 로마숫자가 라틴/숫자로 바뀌는 경우
+  const m = n.match(/^(VIII|VII|VI|IV|IX|III|II|I|X|10|[1-9])[.)]?(.+)$/);
+  if (m){
+    const num = ROMAN_LATIN.indexOf(m[1]); const idx = num>=0 ? num : (parseInt(m[1],10)-1);
+    const rest = m[2].replace(/[()]/g,'');
+    if (idx>=0 && idx<=9 && SECTION_NAME_KEYS[idx].some(k=> rest===k)) return idx;
+  }
+  // 3) 번호 없이 과목명만 정확히 일치(매출액, 매출원가, 판매비와관리비 …)
+  const bare = n.replace(/[()]/g,'');
+  for (let i=0;i<SECTION_NAME_KEYS.length;i++) if (SECTION_NAME_KEYS[i].some(k=> bare===k)) return i;
+  return -1;
 }
 function guessYearsFromSheet(rows){
   const years = [];
@@ -1372,32 +1391,86 @@ function detectCols(rows){
     row.forEach((cell, i)=>{
       if (cell==null) return;
       const t = normLabel(cell);
-      if (curCol<0 && /\(당\)기|당기/.test(t)) curCol = i;
-      else if (priCol<0 && /\(전\)기|전기/.test(t)) priCol = i;
+      if (i===0 || (/당기|\(당\)기/.test(t) && /전기|\(전\)기/.test(t))) return;   // 제목줄(당기·전기 기간이 한 셀에) 제외
+      /* 기간 머리글: '제 9 (당)기', '제 8 (전)기', 과거 조회 시 '제 8 (전전)기' · '제 7 (전전전)기' 등 — 왼쪽이 당기, 오른쪽이 전기 */
+      const isPeriod = /\(당\)기|당기|\(전+\)기|전+기/.test(t) || /제\d+.*기/.test(t) || /\d{4}[.\/-]\d{1,2}[.\/-]\d{1,2}/.test(t);
+      if (!isPeriod) return;
+      if (curCol<0) curCol = i;
+      else if (priCol<0 && i>curCol) priCol = i;
     });
     if (curCol>=0){
       cols.c1 = curCol; cols.c2 = curCol+1;
       if (priCol>=0){ cols.p1 = priCol; cols.p2 = priCol+1; }
+      /* 비율(구성비 %) 열 제외: 위하고 양식에 따라 '금액 | 비율' 구성이면 소계 열 대신 비율(100, 93…)이 잡히는 문제 방지 */
+      const isRatio = c=> { for (let k=0; k<Math.min(rows.length, 10); k++){ const t = normLabel((rows[k]||[])[c]); if (/비율|구성비|%/.test(t)) return true; } return false; };
+      const width = (rows[r]||[]).length;
+      const block = (from, to)=> { const out=[]; for (let c=from; c<to; c++) if (!isRatio(c)) out.push(c); return out; };
+      const maxW = Math.max(...rows.slice(0, 40).map(x=> (x||[]).length), width);
+      const cb = block(curCol, priCol>curCol ? priCol : Math.min(curCol+2, maxW));
+      if (cb.length){ cols.c1 = cb[0]; cols.c2 = cb[1]!=null ? cb[1] : cb[0]; }
+      if (priCol>=0){ const pb = block(priCol, Math.min(priCol + (priCol - curCol), maxW)); if (pb.length){ cols.p1 = pb[0]; cols.p2 = pb[1]!=null ? pb[1] : pb[0]; } }
       break;
     }
   }
   return cols;
 }
-function extractFromRows(rows){
+
+function cellNum(v){
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  if (v==null) return null;
+  let t = String(v).trim(); if (t==='' || t==='-') return null;
+  let neg = false;
+  if (/^\(.*\)$/.test(t)){ neg = true; t = t.slice(1,-1); }
+  if (/^[-△▲]/.test(t)){ neg = true; t = t.slice(1); }
+  t = t.replace(/[,\s원]/g,'');
+  if (!/^\d+(\.\d+)?$/.test(t)) return null;
+  const n = parseFloat(t); return neg ? -n : n;
+}
+/* 과목 열이 A열이 아니면(앞에 빈 열) 과목 열이 맨 앞에 오도록 맞춘다 */
+function normalizeRows(rows){
+  const cnt = {};
+  rows.forEach(r=> (r||[]).forEach((c,i)=>{ if (typeof c==='string' && sectionIndex(c)>=0) cnt[i]=(cnt[i]||0)+1; }));
+  const off = Number(Object.keys(cnt).sort((a,b)=> cnt[b]-cnt[a])[0] || 0);
+  return rows.map(r=> (r||[]).slice(off));
+}
+function extractFromRows(rawRows){
+  const rows = normalizeRows(rawRows);
   const cur = {}, pri = {};
   const K = detectCols(rows);
   rows.forEach((row) => {
     const idx = sectionIndex(row[0]);
     if (idx >= 0){
       const label = ACCOUNT_LABELS[idx];
-      const cVal = row[K.c2]; const eVal = row[K.p2];
-      if (typeof cVal === 'number') cur[label] = cVal;
-      if (typeof eVal === 'number') pri[label] = eVal;
+      // 대과목 합계는 소계 열(c2)이 원칙이나, 양식에 따라 상세 열(c1)에만 찍히는 경우가 있어 c2 → c1 순으로 본다
+      const cVal = cellNum(row[K.c2]) ?? cellNum(row[K.c1]); const eVal = cellNum(row[K.p2]) ?? cellNum(row[K.p1]);
+      if (cVal !== null) cur[label] = cVal;
+      if (eVal !== null) pri[label] = eVal;
     }
   });
-  const years = guessYearsFromSheet(rows);
+  const years = guessYearsFromSheet(rawRows);
   const detail = extractDetailFromRows(rows, cur, pri, K);
-  return { cur, pri, cols: K, curYear: years[0] || null, priYear: years[1] || null, detail, rows, curPeriod: guessCurPeriod(rows) };
+  // 대과목 합계가 비어 있거나 0인데 하위 항목이 있으면(위하고 양식에 따라 매출액 행에 금액이 안 찍히는 경우) 하위 합으로 보정
+  ACCOUNT_LABELS.forEach(label=>{
+    const items = detail[label] || [];
+    if (!items.length || items.length===1 && items[0].name===label.replace(/^[Ⅰ-Ⅹ]+\.\s*/,'')) return;
+    const sc = items.reduce((a,it)=> a + (it.cur||0), 0), sp = items.reduce((a,it)=> a + (it.pri||0), 0);
+    if (!cur[label] && sc) cur[label] = sc;
+    if (!pri[label] && sp) pri[label] = sp;
+    // 대과목 합계가 비율(%) 값으로 잘못 잡힌 경우(예: 매출 100, 판관비 93) — 하위 합이 훨씬 크면 하위 합으로 교체
+    if (Math.abs(cur[label]||0) <= 100 && Math.abs(sc) > 1000) cur[label] = sc;
+    if (Math.abs(pri[label]||0) <= 100 && Math.abs(sp) > 1000) pri[label] = sp;
+  });
+  // 그래도 매출액이 없으면 손익 구조로 역산: 매출 = 세전이익 + 매출원가 + 판관비 − 영업외수익 + 영업외비용 (업로드 칸에 '확인 필요' 표시)
+  const derived = { cur:false, pri:false };
+  [[cur,'cur'],[pri,'pri']].forEach(([o,k])=>{
+    const S='Ⅰ. 매출액', C='Ⅱ. 매출원가', G='Ⅳ. 판매비와 관리비', OI='Ⅵ. 영업외수익', OE='Ⅶ. 영업외비용', P='Ⅷ. 법인세차감전이익', OP='Ⅴ. 영업이익';
+    if (o[S]) return;
+    let v = null;
+    if (typeof o[P]==='number') v = o[P] + (o[C]||0) + (o[G]||0) - (o[OI]||0) + (o[OE]||0);
+    else if (typeof o[OP]==='number') v = o[OP] + (o[C]||0) + (o[G]||0);
+    if (v!==null && v>0){ o[S] = v; derived[k] = true; }
+  });
+  return { cur, pri, cols: K, curYear: years[0] || null, priYear: years[1] || null, detail, rows, curPeriod: guessCurPeriod(rawRows), salesDerived: derived };
 }
 /* 위하고 손익계산서(과목별)는 리프(말단) 항목은 "당기상세/전기상세" 열에,
    Ⅰ~Ⅹ 대과목 및 중간 소계행(예: 상품매출원가)은 그 오른쪽 "당기소계/전기소계" 열에 금액이 찍힌다(열 위치는 detectCols).
@@ -1415,12 +1488,12 @@ function extractDetailFromRows(rows, topCur, topPri, K){
     if (idx >= 0){ section = ACCOUNT_LABELS[idx]; return; }
     if (!section) return;
     if (rawName==null || nName==='') return;
-    const v1 = row[K.c1], v3 = row[K.p1];
-    if (typeof v1 !== 'number' && typeof v3 !== 'number') return; // 리프가 아닌(=중간 소계) 행은 제외
+    const v1 = cellNum(row[K.c1]), v3 = cellNum(row[K.p1]);
+    if (v1 === null && v3 === null) return; // 리프가 아닌(=중간 소계) 행은 제외
     detail[section].push({
       name: rawName.toString().trim(),
-      cur: (typeof v1==='number') ? v1 : 0,
-      pri: (typeof v3==='number') ? v3 : 0
+      cur: v1 ?? 0,
+      pri: v3 ?? 0
     });
   });
   ACCOUNT_LABELS.forEach(section=>{
@@ -1433,7 +1506,7 @@ function extractDetailFromRows(rows, topCur, topPri, K){
   });
   return detail;
 }
-function fullTableHTML(rows, K){
+function fullTableHTML(rows, K, curY, priY){
   K = K || detectCols(rows);
   const trs = rows.map(row=>{
     const name = row[0];
@@ -1441,9 +1514,8 @@ function fullTableHTML(rows, K){
     const nName = normLabel(name);
     if (nName==='과목') return '';
     const isHeader = sectionIndex(name) >= 0;
-    const v1=row[K.c1], v2=row[K.c2], v3=row[K.p1], v4=row[K.p2];
-    const curVal = (typeof v2==='number') ? v2 : (typeof v1==='number' ? v1 : null);
-    const priVal = (typeof v4==='number') ? v4 : (typeof v3==='number' ? v3 : null);
+    const v1=cellNum(row[K.c1]), v2=cellNum(row[K.c2]), v3=cellNum(row[K.p1]), v4=cellNum(row[K.p2]);
+    const curVal = v2 ?? v1; const priVal = v4 ?? v3;
     if (curVal===null && priVal===null && !isHeader) return '';
     const style = isHeader ? 'font-weight:700;background:#F1ECDD;' : '';
     return `<tr style="${style}"><td style="text-align:left;">${name}</td>
@@ -1451,26 +1523,42 @@ function fullTableHTML(rows, K){
       <td style="text-align:right;">${priVal!=null?won(priVal)+'원':''}</td></tr>`;
   }).join('');
   return `<table class="raw-table">
-    <tr><th style="text-align:left;">과목</th><th style="text-align:right;">당기</th><th style="text-align:right;">전기</th></tr>
+    <tr><th style="text-align:left;">과목</th><th style="text-align:right;">${curY?curY+'년':'당기'}</th><th style="text-align:right;">${priY?priY+'년':'전기'}</th></tr>
     ${trs}
   </table>`;
 }
+function salesWarn(parsed, k){
+  const o = k==='cur' ? parsed.cur : parsed.pri;
+  if (parsed.salesDerived && parsed.salesDerived[k]) return ` <span style="color:#b45309;font-size:11px;">⚠ 매출액 행을 읽지 못해 세전이익+원가+판관비로 역산 — 원본과 대조하세요</span>`;
+  if (!o['Ⅰ. 매출액'] && (o['Ⅳ. 판매비와 관리비'] || o['Ⅱ. 매출원가'])) return ` <span style="color:#9E3B33;font-size:11px;">⚠ 매출액이 0으로 읽혔습니다 — 아래 원본 표에서 매출액 행을 확인하세요</span>`;
+  return '';
+}
+
 function renderSlot(slotEl, parsed, fileLabel){
+  if (!Object.keys(parsed.cur).length && !Object.keys(parsed.pri).length){
+    slotEl._parsed = null;
+    const pv = parsed.rows.filter(r=> r && r.some(c=> c!=null && c!=='')).slice(0,12)
+      .map(r=> '<tr>'+r.slice(0,8).map(c=> `<td>${c==null?'':esc(c)}</td>`).join('')+'</tr>').join('');
+    slotEl.innerHTML = `<div class="filepill" style="background:var(--red-bg);color:var(--red);">✖ ${fileLabel}에서 손익계산서 금액을 찾지 못했습니다. 반영하지 않았고, 기존 자료는 그대로입니다.</div>
+      <div style="font-size:11.5px;color:var(--sub);margin-top:6px;">위하고 「손익계산서(과목별)」 엑셀인지 확인해 주세요. 파일 앞부분:</div>
+      <div style="overflow:auto;max-height:220px;"><table class="raw-table">${pv}</table></div>`;
+    return;
+  }
   const curY = parsed.curYear || '';
-  const priY = parsed.priYear || '';
+  const priY = parsed.priYear || (curY ? Number(curY)-1 : '');
   slotEl.innerHTML = `
     <div class="filepill">✔ ${fileLabel} 인식 완료</div>
     <table>
-      <tr><td>당기</td><td class="yr-input"><input type="number" id="${slotEl.id}_curYear" value="${curY}"></td>
-          <td>매출 ${won(parsed.cur['Ⅰ. 매출액']||0)}원</td>
+      <tr><td id="${slotEl.id}_curLbl">${curY?curY+'년':'당기'}</td><td class="yr-input"><input type="number" id="${slotEl.id}_curYear" value="${curY}" oninput="document.getElementById('${slotEl.id}_curLbl').textContent=this.value?this.value+'년':'당기'"></td>
+          <td>매출 ${won(parsed.cur['Ⅰ. 매출액']||0)}원${salesWarn(parsed,'cur')}</td>
           <td><button class="small-btn" onclick="commitYear('${slotEl.id}','cur')">이 연도로 반영</button></td></tr>
-      <tr><td>전기</td><td class="yr-input"><input type="number" id="${slotEl.id}_priYear" value="${priY}"></td>
-          <td>매출 ${won(parsed.pri['Ⅰ. 매출액']||0)}원</td>
+      <tr><td id="${slotEl.id}_priLbl">${priY?priY+'년':'전기'}</td><td class="yr-input"><input type="number" id="${slotEl.id}_priYear" value="${priY}" oninput="document.getElementById('${slotEl.id}_priLbl').textContent=this.value?this.value+'년':'전기'"></td>
+          <td>매출 ${won(parsed.pri['Ⅰ. 매출액']||0)}원${salesWarn(parsed,'pri')}</td>
           <td><button class="small-btn" onclick="commitYear('${slotEl.id}','pri')">이 연도로 반영</button></td></tr>
     </table>
     <details class="raw-detail" open>
       <summary>📄 업로드한 위하고 손익계산서 원본 그대로 보기 (전체 항목)</summary>
-      ${fullTableHTML(parsed.rows)}
+      ${fullTableHTML(parsed.rows, parsed.cols, curY, priY)}
     </details>`;
   slotEl._parsed = parsed;
   commitYear(slotEl.id, 'cur');
@@ -1484,6 +1572,7 @@ function commitYear(slotId, which){
   const year = parseInt(yearInput.value,10);
   if (!year) return;
   const data = which==='cur' ? parsed.cur : parsed.pri;
+  if (!Object.keys(data).length) return;   // 읽은 금액이 없으면 기존 자료를 빈 값으로 덮어쓰지 않는다
   state.years[year] = Object.assign({}, state.years[year]||{}, data);
   const detail = {};
   ACCOUNT_LABELS.forEach(section=>{
@@ -1504,9 +1593,13 @@ function commitYear(slotId, which){
 function processExcelArrayBuffer(arrayBuffer, slotId, label){
   const data = new Uint8Array(arrayBuffer);
   const wb = XLSX.read(data, {type:'array'});
-  const ws = wb.Sheets[wb.SheetNames[0]];
-  const rows = XLSX.utils.sheet_to_json(ws, {header:1, defval:null});
-  const parsed = extractFromRows(rows);
+  // 첫 시트부터 차례로 보며 손익 금액이 읽히는 시트를 쓴다
+  let parsed = null;
+  for (const sn of wb.SheetNames){
+    const p = extractFromRows(XLSX.utils.sheet_to_json(wb.Sheets[sn], {header:1, defval:null}));
+    if (!parsed) parsed = p;
+    if (Object.keys(p.cur).length || Object.keys(p.pri).length){ parsed = p; break; }
+  }
   renderSlot(document.getElementById(slotId), parsed, label);
 }
 function handleFile(inputId, slotId, label){
@@ -1811,12 +1904,17 @@ function fillConfirmedYearFields(){
     if (d){
       const salesEl = document.getElementById('c'+key+'_sales');
       const opEl = document.getElementById('c'+key+'_op');
-      if (salesEl && !salesEl.dataset.touched) salesEl.value = fmtMoney(d['Ⅰ. 매출액']||0);
-      if (opEl && !opEl.dataset.touched) opEl.value = fmtMoney(d['Ⅴ. 영업이익']||0);
+      if (salesEl && !salesEl.dataset.touched && typeof d['Ⅰ. 매출액']==='number') salesEl.value = fmtMoney(d['Ⅰ. 매출액']||0);
+      if (opEl && !opEl.dataset.touched && typeof d['Ⅴ. 영업이익']==='number') opEl.value = fmtMoney(d['Ⅴ. 영업이익']||0);
+      // 결산서상 당기순손익(01란) = 손익계산서 Ⅹ. 비어 있거나 앞서 자동으로 채운 값일 때만 갱신(직접 입력·PDF 값은 유지)
+      const niEl = document.getElementById('c'+key+'_ni');
+      if (niEl && typeof d['Ⅹ. 당기순이익']==='number' && (niEl.value.trim()==='' || niEl.value===niEl.dataset.auto)){
+        niEl.value = niEl.dataset.auto = fmtMoney(d['Ⅹ. 당기순이익']);
+      }
     }
   });
 }
-['cP1_sales','cP1_op','cP2_sales','cP2_op','cP3_sales','cP3_op'].forEach(id=>{
+['cP1_sales','cP1_op','cP2_sales','cP2_op','cP3_sales','cP3_op','cP1_ni','cP2_ni','cP3_ni'].forEach(id=>{
   document.getElementById(id).addEventListener('input', e=> e.target.dataset.touched='1');
 });
 
@@ -2695,12 +2793,22 @@ function isInsuranceItem(name){ return laborKind(name)==='ins'; }
 
 
 
+/* 과거 연도 열은 있는데 과목별(직원급여 등) 자료가 없으면 화면에만 안내(인쇄 제외) */
+function pastDetailNoticeHTML(){
+  const {N1,N2} = getYears();
+  const miss = [N2,N1].filter(yr=> pastYearCol(yr) || Object.keys(state.years[yr]||{}).length>0)
+    .filter(yr=> !Object.values(state.rawDetail[yr]||{}).some(a=> a && a.length));
+  if (!miss.length) return '';
+  return `<div style="background:#FFF3CD;color:#8A6D1D;border-radius:6px;padding:8px 12px;margin:6px 0;font-size:12.5px;">⚠ <b>${miss.join('·')}년</b>은 과목별 손익 자료가 없어 세부 과목이 빈칸입니다. ②단계 「파일 ②」에 당기 ${N1}년 / 전기 ${N2}년 위하고 손익계산서(과목별) 엑셀을 올리면 채워집니다. (이 안내는 인쇄되지 않습니다)</div>`;
+}
 function buildPLCompare(sc){
   const {N,N1,N2} = getYears();
   const mult = adjMult();
   const baseMonths = num('baseMonths') || 12;
   const hasDetail = hasAdjDetail(N);
-  const pastYears = [N2, N1].filter(yr=> state.years[yr] && Object.keys(state.years[yr]).length>0);
+  const hasPL = yr=> !!(state.years[yr] && Object.keys(state.years[yr]).length>0);
+  // 손익계산서를 안 올린 연도도 ③단계에 확정 값을 입력했으면 열을 만든다(매출·영업이익·과세표준·세금만 표시)
+  const pastYears = [N2, N1].filter(yr=> hasPL(yr) || pastYearCol(yr));
 
   // 열 정의
   const cols = [];
@@ -2713,7 +2821,11 @@ function buildPLCompare(sc){
     const hit = arr.find(it=> normLabel(it.name)===normLabel(name));
     return hit ? (Number(hit.cur)||0) : null;
   };
-  const pastTotal = (yr, label)=> (state.years[yr] && typeof state.years[yr][label]==='number') ? state.years[yr][label] : null;
+  const PL_TO_CONF = { 'Ⅰ. 매출액':'sales', 'Ⅴ. 영업이익':'op' };
+  const pastTotal = (yr, label)=>{
+    if (state.years[yr] && typeof state.years[yr][label]==='number') return state.years[yr][label];
+    return PL_TO_CONF[label] ? (confirmedVal(yr, PL_TO_CONF[label]) || null) : null;
+  };
   const sumA = hasDetail ? adjSummary(N).actual : null;
 
   // 과목명 목록(당해 워크시트 순서 → 과거 연도에만 있는 과목 추가)
@@ -2789,8 +2901,10 @@ function buildPLCompare(sc){
   push('strong', '영업외비용', totalVals('Ⅶ. 영업외비용','nonOpExp','nonOpExp'));
   pushItems('Ⅶ. 영업외비용', namesOf('Ⅶ. 영업외비용'));
   push('strong', '법인세차감전이익', totalVals('Ⅷ. 법인세차감전이익','pretax','pretax'));
-  push('item', '세무조정', estOnly(x=> x.s.taxAdj), '익금산입 − 손금산입');
-  push('strong', '각 사업연도 소득금액', estOnly(x=> x.s.incomeAmt));
+  const PC = {}; pastYears.forEach(yr=>{ PC[yr] = pastYearCol(yr); });
+  const mix = (estFn, pastFn)=> cols.map(c=> c.type==='est' ? estFn(c.sc) : (c.type==='past' && PC[c.year] ? pastFn(PC[c.year]) : null));
+  push('item', '세무조정', mix(x=> x.s.taxAdj, p=> (p.base && p.plPre!=null) ? p.base - p.plPre : null), '익금산입 − 손금산입' + (pastYears.length ? ' · 과거 연도는 과세표준 − 법인세차감전이익(이월결손금 포함)' : ''));
+  push('strong', '각 사업연도 소득금액', mix(x=> x.s.incomeAmt, p=> p.base || null), pastYears.length ? '과거 연도는 과세표준 기준' : '');
   push('item', '이월결손금 공제', estOnly(x=> x.s.nolUsed));
   if (sc[0].s.nol) push('item', '이월결손금 잔액(공제 후)', estOnly(x=> x.s.nolRemain));
   const pastConf = (field)=> (c)=> { const v = confirmedVal(c.year, field); return v ? v : null; };
@@ -2798,11 +2912,11 @@ function buildPLCompare(sc){
   if (sc.some(x=> x.s.lossCarry>0)) push('item', '당기 결손금 (다음 연도 이월)', estOnly(x=> x.s.lossCarry), `소득금액이 음수 → 과세표준 0, 결손금은 ${N+1}년부터 15년간 이월공제 (법인세법 §13①1)`);
   push('item', '월 평균 소득금액', estOnly(x=> x.s.incomeAmt/12));
   push('strong', '총부담세액 예상', cols.map(c=>{
-    if (c.type==='past'){ const v = confirmedVal(c.year,'decided') + confirmedVal(c.year,'local'); return v ? v : null; }
+    if (c.type==='past') return pastTaxTotal(c.year) || null;
     return c.type==='est' ? c.sc.s.totalBurden : null;
-  }), '법인세+지방소득세+농특세 (과거 연도는 신고서상 결정세액+지방소득세)');
-  push('item', '기납부세액(중간예납·원천납부)', estOnly(x=> x.s.prepaid));
-  push('strong', '실납부세액 예상', estOnly(x=> x.s.netPayable));
+  }), '법인세+지방소득세+농특세 (과거 연도는 신고서 확정값)');
+  push('item', '기납부세액(중간예납·원천납부)', mix(x=> x.s.prepaid, p=> p.prepaid));
+  push('strong', '실납부세액 예상', mix(x=> x.s.netPayable, p=> p.prepaid!=null ? p.total - p.prepaid : null));
 
   const showPct = state.showPct !== false;
   const grp = c=> c.type==='past' ? 'g-past' : (c.type==='actual' ? 'g-act' : 'g-est');
@@ -2835,15 +2949,18 @@ function buildEstimateDetail(){
   const mult = adjMult();
   const baseMonths = num('baseMonths') || 12;
   const sum = adjSummary(N);
-  const sec = (section)=> `<tr class="strong"><td>${section}</td><td>${won(sectionActual(N,section))}</td>
-      <td>${won(sectionDelta(N,section,mult))}</td><td>${won(sectionTotal(N,section,mult))}</td><td class="memo"></td></tr>` +
+  const sA = sectionActual(N,'Ⅰ. 매출액'), sF = sectionTotal(N,'Ⅰ. 매출액',mult);   // 매출 대비 %
+  const pa = v=> sA ? `<span class="pc">${(v/sA*100).toFixed(1)}%</span>` : '';
+  const pf = v=> sF ? `<span class="pc">${(v/sF*100).toFixed(1)}%</span>` : '';
+  const sec = (section)=> `<tr class="strong"><td>${section}</td><td>${won(sectionActual(N,section))}${pa(sectionActual(N,section))}</td>
+      <td>${won(sectionDelta(N,section,mult))}</td><td>${won(sectionTotal(N,section,mult))}${pf(sectionTotal(N,section,mult))}</td><td class="memo"></td></tr>` +
     adjItems(N, section).filter(it=> (Number(it.cur)||0) || lineFinal(it,mult)).map(it=>{
       const fin = lineFinal(it, mult);
       const diff = fin - (Number(it.cur)||0);
       const memo = methodLabel(it) + (it.sign<0 ? ' · 차감항목' : '') + (it.memo ? ' · '+it.memo : '');
-      return `<tr class="item"><td>${esc(it.name)}</td><td>${won(it.cur)}</td><td>${diff ? won(diff) : ''}</td><td>${won(fin)}</td><td class="memo">${esc(memo)}</td></tr>`;
+      return `<tr class="item"><td>${esc(it.name)}</td><td>${won(it.cur)}${pa(Number(it.cur)||0)}</td><td>${diff ? won(diff) : ''}</td><td>${won(fin)}${pf(fin)}</td><td class="memo">${esc(memo)}</td></tr>`;
     }).join('');
-  const calc = (label, a, f)=> `<tr class="sub"><td>${label}</td><td>${won(a)}</td><td>${won(f-a)}</td><td>${won(f)}</td><td class="memo"></td></tr>`;
+  const calc = (label, a, f)=> `<tr class="sub"><td>${label}</td><td>${won(a)}${pa(a)}</td><td>${won(f-a)}</td><td>${won(f)}${pf(f)}</td><td class="memo"></td></tr>`;
   return `<tr><th>과목</th><th>실적 (${N}.1.1~${baseMonths}월 말)</th><th>수정·가감</th><th>연간 추정 (${N}.1.1~12.31)</th><th style="text-align:left;">비고</th></tr>
     ${sec('Ⅰ. 매출액')}${sec('Ⅱ. 매출원가')}${calc('Ⅲ. 매출총이익', sum.actual.gross, sum.final.gross)}
     ${sec('Ⅳ. 판매비와 관리비')}${calc('Ⅴ. 영업이익', sum.actual.op, sum.final.op)}
@@ -3227,7 +3344,9 @@ function pastYearCol(yr){
   const cv = f=> confirmedVal(yr, f);
   const has = ['sales','ni','base','calc','decided'].some(f=> cv(f));
   if (!has) return null;
-  const sales = cv('sales'), ni = cv('ni'), base = cv('base'), calc = cv('calc'), credit = cv('credit'), decided = cv('decided');
+  const filled = f=>{ const el = document.getElementById('cP'+(yr===getYears().N1?1:(yr===getYears().N2?2:3))+'_'+f); return !!el && el.value.trim()!==''; };
+  const plNi = (state.years[yr]||{})['Ⅹ. 당기순이익'];
+  const sales = cv('sales'), ni = filled('ni') ? cv('ni') : (typeof plNi==='number' ? plNi : null), base = cv('base'), calc = cv('calc'), credit = cv('credit'), decided = cv('decided');
   const {N1,N2} = getYears(); const i = yr===N1 ? 1 : (yr===N2 ? 2 : 0);
   const val = id=>{ const el=document.getElementById(id); return (el && el.value.trim()!=='') ? unfmtMoney(el.value) : null; };
   const localEl = document.getElementById('cP'+(i||3)+'_local');
@@ -3236,8 +3355,11 @@ function pastYearCol(yr){
   const natFinal = decided;
   const rates = yr>=2026 ? [0.10,0.20,0.22,0.25] : [0.09,0.19,0.21,0.24];
   const rate = base<=0 ? 0 : (base<=2e8 ? rates[0] : base<=2e10 ? rates[1] : base<=3e11 ? rates[2] : rates[3]);
-  return { yr, sales, ni, base, calc, credit, pen: cv('pen'), decided: natFinal, local, rural, rate, total: natFinal + local + rural,
-           opProfit: cv('op') };
+  const plPre = (state.years[yr]||{})['Ⅷ. 법인세차감전이익'];
+  const pretax = typeof plPre==='number' ? plPre : (ni!=null ? ni + decided : null);   // 손익계산서가 없으면 당기순손익 + 법인세로 추산
+  const inc = typeof plPre==='number' ? plPre : ni;   // 표시용 이익: 법인세차감전이익 우선, 손익계산서가 없으면 결산서상 당기순손익
+  return { yr, sales, ni, inc, pretax, plPre: typeof plPre==='number' ? plPre : null, base, calc, credit, pen: cv('pen'), decided: natFinal, local, rural, rate, total: natFinal + local + rural,
+           prepaid: filled('prepaid') ? cv('prepaid') : null, opProfit: cv('op') };
 }
 function buildTaxTable(sc){
   const {N1,N2} = getYears();
@@ -3248,10 +3370,10 @@ function buildTaxTable(sc){
   const any = (fn)=> sc.some(x=> fn(x.s));
   let h = `<tr><th>구분</th>${past.map(p=> `<th class="g-past">${p.yr}년 확정</th>`).join('')}${sc.map(x=> `<th>${x.key}안${scenActive(x)?` (${scenShort(x)})`:''}</th>`).join('')}<th style="text-align:left;">비고</th></tr>`;
   h += row('', '매출', s=> won(s.sales), '연간 추정 매출' + (past.length?' · 과거 연도는 신고서 확정값':''), p=> p.sales ? won(p.sales) : null);
-  h += row('', '경비', s=> won(s.sales - s.pretax), '매출 − 당기순이익 (매출원가·판관비 등, 부족경비 포함)', p=> (p.sales&&p.ni!=null) ? won(p.sales - p.ni) : null);
-  h += row('', '당기순이익(법인세 차감전)', s=> won(s.pretax), '연간 추정 손익 − 부족경비 · 과거 연도는 결산서상 당기순손익(법인세 차감 후)', p=> p.ni ? won(p.ni) : null);
-  h += row('', '가감금액', s=> won(s.taxAdj), '세무조정(익금산입 − 손금산입) · 과거 연도는 과세표준 − 당기순손익(이월결손금 포함)', p=> (p.base&&p.ni!=null) ? won(p.base - p.ni) : null);
-  h += row('strong', '각 사업연도 소득금액', s=> won(s.incomeAmt));
+  h += row('', '경비', s=> won(s.sales - s.pretax), '매출 − 당기순이익 (매출원가·판관비 등, 부족경비 포함)', p=> (p.sales&&p.inc!=null) ? won(p.sales - p.inc) : null);
+  h += row('', '당기순이익(법인세 차감전)', s=> won(s.pretax), '연간 추정 손익 − 부족경비 · 과거 연도는 손익계산서의 법인세차감전이익(손익계산서가 없으면 결산서상 당기순손익)', p=> p.inc!=null ? won(p.inc) : null);
+  h += row('', '가감금액', s=> won(s.taxAdj), '세무조정(익금산입 − 손금산입) · 과거 연도는 과세표준 − 위 이익(이월결손금 포함)', p=> (p.base&&p.inc!=null) ? won(p.base - p.inc) : null);
+  h += row('strong', '각 사업연도 소득금액', s=> won(s.incomeAmt), past.length ? '과거 연도는 과세표준 기준 (이월결손금 등 공제가 있었다면 공제 후 금액)' : '', p=> p.base ? won(p.base) : null);
   h += row('', '이익률', s=> s.sales>0 ? (s.incomeAmt/s.sales*100).toFixed(1)+'%' : '-', '각 사업연도 소득금액 ÷ 매출 · 과거 연도는 과세표준 ÷ 매출', p=> (p.sales>0&&p.base) ? (p.base/p.sales*100).toFixed(1)+'%' : null);
   if (any(s=> s.nol)){
     h += row('', '이월결손금 공제', s=> won(s.nolUsed), `법인세법 §13 (공제 가능 잔액 ${won(sc[0].s.nol)}원${sc[0].s.nolLimitRate<1?' · 소득금액의 80% 한도':''})`);
@@ -3284,15 +3406,15 @@ function buildTaxTable(sc){
   h += row('', '세액감면·공제 적용액 합계', s=> won(s.totalCredit), '과거 연도: 최저한세 적용대상(⑫①) + 적용제외(⑫③)', p=> p.credit ? won(p.credit) : null);
   if (any(s=> s.penalty) || past.some(p=> p.pen)) h += row('', '가산세·추가납부세액', s=> won(s.penalty), '', p=> p.pen ? won(p.pen) : null);
   h += row('strong', '결정세액(법인세)', s=> won(s.decided), '', p=> p.decided ? won(p.decided) : null);
-  if (any(s=> s.midterm)) h += row('', '중간예납세액', s=> won(s.midterm));
+  if (any(s=> s.midterm) || past.some(p=> p.prepaid)) h += row('', '중간예납세액', s=> won(s.midterm), past.some(p=> p.prepaid!=null) ? '과거 연도는 기납부세액 소계(⑬⓪ 중간예납+수시부과+원천납부)' : '', p=> p.prepaid!=null ? won(p.prepaid) : null);
   if (any(s=> s.withhold)) h += row('', '원천납부세액', s=> won(s.withhold));
-  h += row('', '국세 납부할 세액', s=> won(s.decided - s.midterm - s.withhold));
+  h += row('', '국세 납부할 세액', s=> won(s.decided - s.midterm - s.withhold), '', p=> p.prepaid!=null ? won(p.decided - p.prepaid) : null);
   h += row('', '법인지방소득세', s=> won(s.localDecided), '과세표준 × 세율 (지방세법 §103의20)', p=> p.local ? won(p.local) : null);
   if (any(s=> s.withholdLocal)) h += row('', '지방소득세 기납부세액', s=> won(s.withholdLocal));
   if (any(s=> s.ruralTax) || past.some(p=> p.rural)) h += row('', '농어촌특별세', s=> won(s.ruralTax), '통합고용 공제액의 20%', p=> p.rural ? won(p.rural) : null);
   h += row('strong', '총부담세액', s=> won(s.totalBurden), '법인세+지방소득세+농특세', p=> p.total ? won(p.total) : null);
-  h += row('strong', '총 납부할 세액', s=> won(s.netPayable), '기납부세액 차감 후');
-  h += row('', '세부담율', s=> (s.burdenRate*100).toFixed(1)+'%', '총부담세액 ÷ 법인세차감전이익 · 과거 연도는 ÷ (당기순손익 + 법인세)', p=> (p.total && p.ni!=null && (p.ni+p.decided)>0) ? (p.total/(p.ni+p.decided)*100).toFixed(1)+'%' : null);
+  h += row('strong', '총 납부할 세액', s=> won(s.netPayable), '기납부세액 차감 후', p=> p.prepaid!=null ? won(p.total - p.prepaid) : null);
+  h += row('', '세부담율', s=> (s.burdenRate*100).toFixed(1)+'%', '총부담세액 ÷ 법인세차감전이익 · 과거 연도에 손익계산서가 없으면 ÷ (당기순손익 + 법인세)', p=> (p.total && p.pretax>0) ? (p.total/p.pretax*100).toFixed(1)+'%' : null);
   return h;
 }
 
@@ -3426,6 +3548,7 @@ function renderReport(sc){
       남은 기간 경비 집행 계획에 따라 최대 <span class="hl-purple">${won(savingAmt)}원</span>까지 절세가 가능할 것으로 예상됩니다.
     </div>`;
 
+  document.getElementById('pastDetailNotice').innerHTML = pastDetailNoticeHTML();
   document.getElementById('trendTable').innerHTML = buildPLCompare(sc);
 
   const detailSec = document.getElementById('repEstimateSection');
@@ -4225,6 +4348,8 @@ function loadWork(data){
   ['slot1','slot2','pdfSlotP1','pdfSlotP2','pdfSlotP3'].forEach(id=>{ const el=document.getElementById(id); if (el){ el._parsed=null; el.innerHTML=''; } });
   const s1 = document.getElementById('slot1');
   if (s1 && Object.keys(state.years).length) s1.innerHTML='<div style="font-size:12px;color:var(--sub);padding:6px 0;">※ 저장된 작업 파일의 손익 자료가 반영되어 있습니다. 엑셀을 다시 올리면 해당 연도 자료가 교체됩니다.</div>';
+  document.querySelectorAll('[id$="_ni"]').forEach(el=>{ delete el.dataset.auto; });
+  fillConfirmedYearFields();
   renderAll();
 }
 document.getElementById('workFile').addEventListener('change', e=>{
